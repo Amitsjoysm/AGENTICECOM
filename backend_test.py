@@ -762,11 +762,11 @@ class ACPTester:
 
     def test_get_conversation_history(self):
         """Test 31: Get Conversation History"""
-        if "admin" not in self.tokens:
-            self.log_result("Get Conversation History", "SKIP", "No admin token available")
+        if "merchant" not in self.tokens:
+            self.log_result("Get Conversation History", "SKIP", "No merchant token available")
             return
             
-        headers = {"Authorization": f"Bearer {self.tokens['admin']}"}
+        headers = {"Authorization": f"Bearer {self.tokens['merchant']}"}
         result = self.make_request("GET", "/orchestrator/conversations", headers=headers)
         
         if result["success"] and isinstance(result["data"], list):
