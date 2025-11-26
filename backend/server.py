@@ -513,15 +513,16 @@ async def orchestrator_chat(
     }, {"_id": 0})
     
     if not conversation:
-        conversation = Conversation(
+        conversation_obj = Conversation(
             user_id=current_user['id'],
             merchant_id=merchant_id,
             context={"step": "welcome"}
         )
-        doc = conversation.model_dump()
+        doc = conversation_obj.model_dump()
         doc['created_at'] = doc['created_at'].isoformat()
         doc['updated_at'] = doc['updated_at'].isoformat()
         await db.conversations.insert_one(doc)
+        conversation = doc
     
     # Add user message
     user_message = ConversationMessage(role="user", content=chat_data.message)
