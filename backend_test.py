@@ -516,13 +516,12 @@ class ACPTester:
             "items": [
                 {
                     "id": self.test_data["product_id"],
-                    "quantity": 1,
-                    "seller_id": "merchant_123"
+                    "quantity": 1
                 }
             ],
             "fulfillment_address": {
                 "name": "John Doe",
-                "address_line_1": "123 Main St",
+                "line_one": "123 Main St",
                 "city": "New York",
                 "state": "NY",
                 "postal_code": "10001",
