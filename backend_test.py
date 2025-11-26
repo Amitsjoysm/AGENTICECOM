@@ -607,8 +607,7 @@ class ACPTester:
             "items": [
                 {
                     "id": self.test_data["product_id"],
-                    "quantity": 1,
-                    "seller_id": "merchant_123"
+                    "quantity": 1
                 }
             ]
         }
