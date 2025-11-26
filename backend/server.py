@@ -1490,3 +1490,89 @@ async def get_config():
 async def health_check():
     """Health check endpoint"""
     return {"status": "healthy", "timestamp": datetime.now(timezone.utc).isoformat()}
+
+
+# ============================================================================
+# MIDDLEWARE & APP SETUP
+# ============================================================================
+
+app.include_router(api_router)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_credentials=True,
+    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.on_event("startup")
+async def startup_db():
+    """Initialize database indexes on startup"""
+    # Create indexes for performance
+    await db.users.create_index("email", unique=True)
+    await db.users.create_index("merchant_id")
+    await db.products.create_index("merchant_id")
+    await db.products.create_index([("merchant_id", 1), ("enable_checkout", 1)])
+    await db.orders.create_index("merchant_id")
+    await db.orders.create_index("checkout_session_id")
+    await db.checkout_sessions.create_index("id", unique=True)
+    await db.conversations.create_index([("merchant_id", 1), ("status", 1)])
+    
+    # Create default plans if they don't exist
+    existing_plans = await db.plans.count_documents({})
+    if existing_plans == 0:
+        default_plans = [
+            Plan(
+                name="Starter",
+                type=PlanType.STARTER,
+                monthly_fee=29.0,
+                included_products=100,
+                per_extra_product=0.15,
+                per_checkout=0.50,
+                features=["Email support", "Basic analytics", "CSV import"]
+            ),
+            Plan(
+                name="Pro",
+                type=PlanType.PRO,
+                monthly_fee=99.0,
+                included_products=1000,
+                per_extra_product=0.10,
+                per_checkout=0.30,
+                api_access=True,
+                features=["Email + Chat support", "Advanced analytics", "CSV import", "API access"]
+            ),
+            Plan(
+                name="Enterprise",
+                type=PlanType.ENTERPRISE,
+                monthly_fee=499.0,
+                included_products=10000,
+                per_extra_product=0.05,
+                per_checkout=0.20,
+                api_access=True,
+                multi_store=True,
+                white_label=True,
+                support_level="dedicated",
+                features=["Dedicated support", "Advanced analytics", "API access", "Multi-store", "White-label"]
+            )
+        ]
+        
+        for plan in default_plans:
+            doc = plan.model_dump()
+            doc['created_at'] = doc['created_at'].isoformat()
+            await db.plans.insert_one(doc)
+        
+        logger.info("Default plans created")
+
+
+@app.on_event("shutdown")
+async def shutdown_db():
+    """Close database connection on shutdown"""
+    client.close()
+
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8001)
+
