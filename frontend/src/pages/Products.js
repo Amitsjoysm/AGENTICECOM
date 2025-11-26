@@ -213,119 +213,291 @@ export default function Products({ user, onLogout }) {
                   {/* Basic Info Tab */}
                   <TabsContent value="basic" className="space-y-4">
                     <div className="grid grid-cols-2 gap-4">
-                  <div className="col-span-2">
-                    <Label htmlFor="title">Title *</Label>
-                    <Input
-                      id="title"
-                      value={formData.title}
-                      onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                      required
-                      data-testid="product-title-input"
-                    />
-                  </div>
-                  <div className="col-span-2">
-                    <Label htmlFor="description">Description *</Label>
-                    <Textarea
-                      id="description"
-                      value={formData.description}
-                      onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                      required
-                      rows={3}
-                      data-testid="product-description-input"
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="price">Price *</Label>
-                    <Input
-                      id="price"
-                      type="number"
-                      step="0.01"
-                      value={formData.price}
-                      onChange={(e) => setFormData({ ...formData, price: e.target.value })}
-                      required
-                      data-testid="product-price-input"
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="currency">Currency</Label>
-                    <Select value={formData.currency} onValueChange={(value) => setFormData({ ...formData, currency: value })}>
-                      <SelectTrigger data-testid="product-currency-select">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="USD">USD</SelectItem>
-                        <SelectItem value="EUR">EUR</SelectItem>
-                        <SelectItem value="GBP">GBP</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div>
-                    <Label htmlFor="inventory">Inventory Quantity *</Label>
-                    <Input
-                      id="inventory"
-                      type="number"
-                      value={formData.inventory_quantity}
-                      onChange={(e) => setFormData({ ...formData, inventory_quantity: e.target.value })}
-                      required
-                      data-testid="product-inventory-input"
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="availability">Availability</Label>
-                    <Select value={formData.availability} onValueChange={(value) => setFormData({ ...formData, availability: value })}>
-                      <SelectTrigger data-testid="product-availability-select">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="in_stock">In Stock</SelectItem>
-                        <SelectItem value="out_of_stock">Out of Stock</SelectItem>
-                        <SelectItem value="preorder">Preorder</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="col-span-2">
-                    <Label htmlFor="link">Product Link</Label>
-                    <Input
-                      id="link"
-                      type="url"
-                      placeholder="https://..."
-                      value={formData.link}
-                      onChange={(e) => setFormData({ ...formData, link: e.target.value })}
-                      data-testid="product-link-input"
-                    />
-                  </div>
-                  <div className="col-span-2">
-                    <Label htmlFor="image_link">Image URL</Label>
-                    <Input
-                      id="image_link"
-                      type="url"
-                      placeholder="https://..."
-                      value={formData.image_link}
-                      onChange={(e) => setFormData({ ...formData, image_link: e.target.value })}
-                      data-testid="product-image-input"
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="brand">Brand</Label>
-                    <Input
-                      id="brand"
-                      value={formData.brand}
-                      onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
-                      data-testid="product-brand-input"
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="category">Category</Label>
-                    <Input
-                      id="category"
-                      placeholder="e.g., SaaS > B2B"
-                      value={formData.product_category}
-                      onChange={(e) => setFormData({ ...formData, product_category: e.target.value })}
-                      data-testid="product-category-input"
-                    />
-                  </div>
-                </div>
-                <div className="flex gap-4">
+                      <div className="col-span-2">
+                        <Label htmlFor="title">Title *</Label>
+                        <Input
+                          id="title"
+                          value={formData.title}
+                          onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                          required
+                          data-testid="product-title-input"
+                        />
+                      </div>
+                      <div className="col-span-2">
+                        <Label htmlFor="description">Description *</Label>
+                        <Textarea
+                          id="description"
+                          value={formData.description}
+                          onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                          required
+                          rows={3}
+                          data-testid="product-description-input"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="price">Price *</Label>
+                        <Input
+                          id="price"
+                          type="number"
+                          step="0.01"
+                          value={formData.price}
+                          onChange={(e) => setFormData({ ...formData, price: e.target.value })}
+                          required
+                          data-testid="product-price-input"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="currency">Currency</Label>
+                        <Select value={formData.currency} onValueChange={(value) => setFormData({ ...formData, currency: value })}>
+                          <SelectTrigger data-testid="product-currency-select">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="USD">USD</SelectItem>
+                            <SelectItem value="EUR">EUR</SelectItem>
+                            <SelectItem value="GBP">GBP</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <Label htmlFor="inventory">Inventory Quantity *</Label>
+                        <Input
+                          id="inventory"
+                          type="number"
+                          value={formData.inventory_quantity}
+                          onChange={(e) => setFormData({ ...formData, inventory_quantity: e.target.value })}
+                          required
+                          data-testid="product-inventory-input"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="availability">Availability</Label>
+                        <Select value={formData.availability} onValueChange={(value) => setFormData({ ...formData, availability: value })}>
+                          <SelectTrigger data-testid="product-availability-select">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="in_stock">In Stock</SelectItem>
+                            <SelectItem value="out_of_stock">Out of Stock</SelectItem>
+                            <SelectItem value="preorder">Preorder</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="col-span-2">
+                        <Label htmlFor="link">Product Link</Label>
+                        <Input
+                          id="link"
+                          type="url"
+                          placeholder="https://..."
+                          value={formData.link}
+                          onChange={(e) => setFormData({ ...formData, link: e.target.value })}
+                          data-testid="product-link-input"
+                        />
+                      </div>
+                      <div className="col-span-2">
+                        <Label htmlFor="image_link">Image URL</Label>
+                        <Input
+                          id="image_link"
+                          type="url"
+                          placeholder="https://..."
+                          value={formData.image_link}
+                          onChange={(e) => setFormData({ ...formData, image_link: e.target.value })}
+                          data-testid="product-image-input"
+                        />
+                      </div>
+                      <div className="flex items-center space-x-2 col-span-2">
+                        <Switch
+                          id="enable_search"
+                          checked={formData.enable_search}
+                          onCheckedChange={(checked) => setFormData({ ...formData, enable_search: checked })}
+                        />
+                        <Label htmlFor="enable_search">Enable in ChatGPT Search</Label>
+                      </div>
+                      <div className="flex items-center space-x-2 col-span-2">
+                        <Switch
+                          id="enable_checkout"
+                          checked={formData.enable_checkout}
+                          onCheckedChange={(checked) => setFormData({ ...formData, enable_checkout: checked })}
+                        />
+                        <Label htmlFor="enable_checkout">Enable Instant Checkout</Label>
+                      </div>
+                    </div>
+                  </TabsContent>
+                  
+                  {/* Details Tab */}
+                  <TabsContent value="details" className="space-y-4">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <Label htmlFor="brand">Brand</Label>
+                        <Input
+                          id="brand"
+                          value={formData.brand}
+                          onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
+                          data-testid="product-brand-input"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="category">Category</Label>
+                        <Input
+                          id="category"
+                          placeholder="e.g., SaaS > B2B"
+                          value={formData.product_category}
+                          onChange={(e) => setFormData({ ...formData, product_category: e.target.value })}
+                          data-testid="product-category-input"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="gtin">GTIN</Label>
+                        <Input
+                          id="gtin"
+                          placeholder="Global Trade Item Number"
+                          value={formData.gtin}
+                          onChange={(e) => setFormData({ ...formData, gtin: e.target.value })}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="mpn">MPN</Label>
+                        <Input
+                          id="mpn"
+                          placeholder="Manufacturer Part Number"
+                          value={formData.mpn}
+                          onChange={(e) => setFormData({ ...formData, mpn: e.target.value })}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="condition">Condition</Label>
+                        <Select value={formData.condition} onValueChange={(value) => setFormData({ ...formData, condition: value })}>
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="new">New</SelectItem>
+                            <SelectItem value="refurbished">Refurbished</SelectItem>
+                            <SelectItem value="used">Used</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <Label htmlFor="sale_price">Sale Price</Label>
+                        <Input
+                          id="sale_price"
+                          type="number"
+                          step="0.01"
+                          placeholder="Optional discount price"
+                          value={formData.sale_price}
+                          onChange={(e) => setFormData({ ...formData, sale_price: e.target.value })}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="material">Material</Label>
+                        <Input
+                          id="material"
+                          placeholder="e.g., Cotton, Steel"
+                          value={formData.material}
+                          onChange={(e) => setFormData({ ...formData, material: e.target.value })}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="color">Color</Label>
+                        <Input
+                          id="color"
+                          value={formData.color}
+                          onChange={(e) => setFormData({ ...formData, color: e.target.value })}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="size">Size</Label>
+                        <Input
+                          id="size"
+                          placeholder="S, M, L, XL"
+                          value={formData.size}
+                          onChange={(e) => setFormData({ ...formData, size: e.target.value })}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="weight">Weight</Label>
+                        <Input
+                          id="weight"
+                          placeholder="e.g., 1.5 kg"
+                          value={formData.weight}
+                          onChange={(e) => setFormData({ ...formData, weight: e.target.value })}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="dimensions">Dimensions</Label>
+                        <Input
+                          id="dimensions"
+                          placeholder="e.g., 10x20x30 cm"
+                          value={formData.dimensions}
+                          onChange={(e) => setFormData({ ...formData, dimensions: e.target.value })}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="gender">Gender</Label>
+                        <Select value={formData.gender} onValueChange={(value) => setFormData({ ...formData, gender: value })}>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select gender" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="male">Male</SelectItem>
+                            <SelectItem value="female">Female</SelectItem>
+                            <SelectItem value="unisex">Unisex</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                  </TabsContent>
+                  
+                  {/* Advanced Tab */}
+                  <TabsContent value="advanced" className="space-y-4">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="col-span-2">
+                        <Label htmlFor="video_link">Video URL</Label>
+                        <Input
+                          id="video_link"
+                          type="url"
+                          placeholder="https://..."
+                          value={formData.video_link}
+                          onChange={(e) => setFormData({ ...formData, video_link: e.target.value })}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="age_group">Age Group</Label>
+                        <Select value={formData.age_group} onValueChange={(value) => setFormData({ ...formData, age_group: value })}>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select age group" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="adult">Adult</SelectItem>
+                            <SelectItem value="teen">Teen</SelectItem>
+                            <SelectItem value="kids">Kids</SelectItem>
+                            <SelectItem value="infant">Infant</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <Label htmlFor="return_window">Return Window (days)</Label>
+                        <Input
+                          id="return_window"
+                          type="number"
+                          placeholder="30"
+                          value={formData.return_window_days}
+                          onChange={(e) => setFormData({ ...formData, return_window_days: e.target.value })}
+                        />
+                      </div>
+                      <div className="col-span-2">
+                        <Label htmlFor="seller_name">Seller Name</Label>
+                        <Input
+                          id="seller_name"
+                          value={formData.seller_name}
+                          onChange={(e) => setFormData({ ...formData, seller_name: e.target.value })}
+                        />
+                      </div>
+                    </div>
+                  </TabsContent>
+                </Tabs>
+                
+                <div className="flex gap-4 pt-4 border-t">
                   <Button type="submit" disabled={loading} data-testid="product-submit-btn">
                     {loading ? 'Saving...' : editingProduct ? 'Update' : 'Create'}
                   </Button>
