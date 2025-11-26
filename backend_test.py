@@ -723,15 +723,15 @@ class ACPTester:
     
     def test_start_orchestrator_conversation(self):
         """Test 29: Start Orchestrator Conversation"""
-        if "admin" not in self.tokens:
-            self.log_result("Start Orchestrator Conversation", "SKIP", "No admin token available")
+        if "merchant" not in self.tokens:
+            self.log_result("Start Orchestrator Conversation", "SKIP", "No merchant token available")
             return
             
         data = {
             "message": "I want to set up my store"
         }
         
-        headers = {"Authorization": f"Bearer {self.tokens['admin']}"}
+        headers = {"Authorization": f"Bearer {self.tokens['merchant']}"}
         result = self.make_request("POST", "/orchestrator/chat", data, headers=headers)
         
         if result["success"] and "conversation_id" in result["data"]:
