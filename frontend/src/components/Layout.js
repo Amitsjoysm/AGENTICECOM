@@ -20,7 +20,8 @@ import {
   Menu,
   X,
   Bot,
-  Shield
+  Shield,
+  Settings as SettingsIcon
 } from 'lucide-react';
 import { useState } from 'react';
 
