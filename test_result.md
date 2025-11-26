@@ -334,15 +334,21 @@ frontend:
 metadata:
   created_by: "main_agent"
   version: "1.0"
-  test_sequence: 0
+  test_sequence: 1
   run_ui: false
 
 test_plan:
   current_focus:
-    - "Backend API endpoints comprehensive testing"
-    - "Frontend UI development pending"
+    - "Full backend API comprehensive testing - all endpoints"
+    - "Authentication flow testing"
+    - "Super Admin features testing"
+    - "Product CRUD with extended fields"
+    - "CSV import and Feed generation"
+    - "ACP Checkout spec compliance"
+    - "AI Orchestrator conversational flow"
+    - "Usage tracking and billing"
   stuck_tasks: []
-  test_all: false
+  test_all: true
   test_priority: "high_first"
 
 agent_communication:
@@ -350,3 +356,5 @@ agent_communication:
     message: "Phase 1 Complete: Comprehensive backend implemented with all core features. Backend includes: Super Admin (user/plan/LLM management), AI Orchestrator, Full ACP Spec, Extended Product model, CSV import, Usage tracking, Billing logic. Now proceeding to frontend development."
   - agent: "main"
     message: "Phase 2 Complete: Critical frontend features implemented. Added missing routes (SuperAdmin, Orchestrator), CSV import UI, enhanced product form with 80+ fields in tabbed interface, and usage/billing dashboard. All existing pages (Dashboard, Products, Orders, Feeds, Webhooks, Analytics) are functional. Ready for comprehensive testing."
+  - agent: "main"
+    message: "Phase 3 Starting: Production readiness review. Services running (backend:8001, frontend:3000, mongodb). Dependencies installed. Now initiating comprehensive backend testing to validate all features and identify any issues before production deployment. Testing all high-priority tasks first, then medium priority. All backend tasks marked needs_retesting=true."
