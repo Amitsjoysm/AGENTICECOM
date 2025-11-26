@@ -36,7 +36,9 @@ export default function Products({ user, onLogout }) {
   const [loading, setLoading] = useState(true);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const [formData, setFormData] = useState({
+    // Basic fields
     title: '',
     description: '',
     link: '',
@@ -48,7 +50,23 @@ export default function Products({ user, onLogout }) {
     enable_search: true,
     enable_checkout: true,
     brand: '',
-    product_category: ''
+    product_category: '',
+    // Extended fields
+    gtin: '',
+    mpn: '',
+    additional_image_links: [],
+    video_link: '',
+    sale_price: '',
+    condition: 'new',
+    material: '',
+    dimensions: '',
+    weight: '',
+    color: '',
+    size: '',
+    gender: '',
+    age_group: '',
+    seller_name: '',
+    return_window_days: ''
   });
 
   useEffect(() => {
