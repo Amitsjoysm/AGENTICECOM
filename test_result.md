@@ -245,15 +245,18 @@ backend:
   
   - task: "Full ACP Checkout Spec"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented complete ACP spec: create/update/complete/cancel/get checkout sessions with full response schema (line items, totals, fulfillment options, messages, links)."
+      - working: true
+        agent: "testing"
+        comment: "TESTED: Full ACP Checkout spec working perfectly. Create sessions (✅), get sessions (✅), update sessions (✅), complete checkout with order creation (✅), cancel sessions (✅). Full response schema with line items, totals, fulfillment options, messages, links all working. Inventory management integrated."
   
   - task: "Order Management"
     implemented: true
