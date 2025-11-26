@@ -704,11 +704,11 @@ class ACPTester:
     
     def test_get_usage_stats(self):
         """Test 27: Get Usage Stats"""
-        if "admin" not in self.tokens:
-            self.log_result("Get Usage Stats", "SKIP", "No admin token available")
+        if "merchant" not in self.tokens:
+            self.log_result("Get Usage Stats", "SKIP", "No merchant token available")
             return
             
-        headers = {"Authorization": f"Bearer {self.tokens['admin']}"}
+        headers = {"Authorization": f"Bearer {self.tokens['merchant']}"}
         result = self.make_request("GET", "/usage/current", headers=headers)
         
         if result["success"] and "usage" in result["data"]:
