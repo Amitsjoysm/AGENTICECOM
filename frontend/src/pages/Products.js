@@ -156,9 +156,25 @@ export default function Products({ user, onLogout }) {
       enable_search: true,
       enable_checkout: true,
       brand: '',
-      product_category: ''
+      product_category: '',
+      gtin: '',
+      mpn: '',
+      additional_image_links: [],
+      video_link: '',
+      sale_price: '',
+      condition: 'new',
+      material: '',
+      dimensions: '',
+      weight: '',
+      color: '',
+      size: '',
+      gender: '',
+      age_group: '',
+      seller_name: '',
+      return_window_days: ''
     });
     setEditingProduct(null);
+    setShowAdvanced(false);
   };
 
   return (
