@@ -126,7 +126,22 @@ export default function Products({ user, onLogout }) {
       enable_search: product.enable_search,
       enable_checkout: product.enable_checkout,
       brand: product.brand || '',
-      product_category: product.product_category || ''
+      product_category: product.product_category || '',
+      gtin: product.gtin || '',
+      mpn: product.mpn || '',
+      additional_image_links: product.additional_image_links || [],
+      video_link: product.video_link || '',
+      sale_price: product.sale_price ? product.sale_price.toString() : '',
+      condition: product.condition || 'new',
+      material: product.material || '',
+      dimensions: product.dimensions || '',
+      weight: product.weight || '',
+      color: product.color || '',
+      size: product.size || '',
+      gender: product.gender || '',
+      age_group: product.age_group || '',
+      seller_name: product.seller_name || '',
+      return_window_days: product.return_window_days ? product.return_window_days.toString() : ''
     });
     setIsDialogOpen(true);
   };
