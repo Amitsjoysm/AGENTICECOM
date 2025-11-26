@@ -943,6 +943,7 @@ class ACPTester:
         print("PHASE 2: Super Admin Features")
         print("-" * 40)
         self.test_create_super_admin()
+        self.test_create_merchant_user()
         self.test_list_users()
         self.test_generate_api_key()
         self.test_list_pricing_plans()
