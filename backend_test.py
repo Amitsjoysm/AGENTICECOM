@@ -153,6 +153,24 @@ class ACPTester:
         else:
             self.log_result("Create Super Admin", "FAIL", f"Status: {result['status_code']}, Error: {result['data']}")
 
+    def test_create_merchant_user(self):
+        """Test 4b: Create Merchant User"""
+        data = {
+            "email": "merchant@example.com",
+            "password": "Merchant123!",
+            "name": "Test Merchant",
+            "role": "merchant"
+        }
+        
+        result = self.make_request("POST", "/auth/register", data)
+        
+        if result["success"] and "token" in result["data"]:
+            self.tokens["merchant"] = result["data"]["token"]
+            self.test_data["merchant_user"] = result["data"]["user"]
+            self.log_result("Create Merchant User", "PASS", f"Merchant created with ID: {result['data']['user']['id']}")
+        else:
+            self.log_result("Create Merchant User", "FAIL", f"Status: {result['status_code']}, Error: {result['data']}")
+
     def test_list_users(self):
         """Test 5: List Users (Super Admin only)"""
         if "super_admin" not in self.tokens:
