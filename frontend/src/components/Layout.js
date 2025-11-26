@@ -18,7 +18,9 @@ import {
   BarChart3,
   LogOut,
   Menu,
-  X
+  X,
+  Bot,
+  Shield
 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -33,7 +35,13 @@ export default function Layout({ children, user, onLogout }) {
     { name: 'Feeds', href: '/feeds', icon: FileJson },
     { name: 'Webhooks', href: '/webhooks', icon: Webhook },
     { name: 'Analytics', href: '/analytics', icon: BarChart3 },
+    { name: 'AI Assistant', href: '/orchestrator', icon: Bot },
   ];
+
+  // Add Super Admin to navigation if user is super_admin
+  if (user?.role === 'super_admin') {
+    navigation.push({ name: 'Admin', href: '/admin', icon: Shield });
+  }
 
   const isActive = (href) => location.pathname === href;
 
@@ -72,7 +80,7 @@ export default function Layout({ children, user, onLogout }) {
                     <Button
                       variant={isActive(item.href) ? 'default' : 'ghost'}
                       className="gap-2"
-                      data-testid={`nav-${item.name.toLowerCase()}`}
+                      data-testid={`nav-${item.name.toLowerCase().replace(' ', '-')}`}
                     >
                       <Icon className="w-4 h-4" />
                       {item.name}
@@ -100,6 +108,9 @@ export default function Layout({ children, user, onLogout }) {
                     <div>
                       <p className="font-medium">{user?.name}</p>
                       <p className="text-xs text-slate-500">{user?.email}</p>
+                      {user?.plan_type && (
+                        <p className="text-xs text-blue-600 mt-1 capitalize">{user.plan_type} Plan</p>
+                      )}
                     </div>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
