@@ -743,7 +743,7 @@ class ACPTester:
 
     def test_continue_conversation(self):
         """Test 30: Continue Conversation"""
-        if "admin" not in self.tokens or "conversation_id" not in self.test_data:
+        if "merchant" not in self.tokens or "conversation_id" not in self.test_data:
             self.log_result("Continue Conversation", "SKIP", "Missing prerequisites")
             return
             
@@ -751,7 +751,7 @@ class ACPTester:
             "message": "I sell electronics"
         }
         
-        headers = {"Authorization": f"Bearer {self.tokens['admin']}"}
+        headers = {"Authorization": f"Bearer {self.tokens['merchant']}"}
         result = self.make_request("POST", "/orchestrator/chat", data, headers=headers)
         
         if result["success"] and "response" in result["data"]:
