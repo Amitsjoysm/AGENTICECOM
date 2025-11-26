@@ -115,6 +115,10 @@ export default function Layout({ children, user, onLogout }) {
                     </div>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => window.location.href = '/settings'} data-testid="settings-btn">
+                    <SettingsIcon className="w-4 h-4 mr-2" />
+                    Settings
+                  </DropdownMenuItem>
                   <DropdownMenuItem onClick={onLogout} data-testid="logout-btn">
                     <LogOut className="w-4 h-4 mr-2" />
                     Logout
