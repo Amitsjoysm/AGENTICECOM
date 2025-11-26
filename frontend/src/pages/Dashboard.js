@@ -47,6 +47,9 @@ export default function Dashboard({ user, onLogout }) {
           <p className="text-slate-600 mt-1">Overview of your commerce platform</p>
         </div>
 
+        {/* Usage Dashboard */}
+        <UsageDashboard user={user} />
+
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <Card className="border-slate-200" data-testid="stat-products">
