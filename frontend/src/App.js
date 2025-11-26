@@ -15,6 +15,7 @@ import Webhooks from "@/pages/Webhooks";
 import Analytics from "@/pages/Analytics";
 import SuperAdmin from "@/pages/SuperAdmin";
 import Orchestrator from "@/pages/Orchestrator";
+import Settings from "@/pages/Settings";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
